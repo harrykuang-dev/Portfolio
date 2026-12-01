@@ -119,6 +119,18 @@ document.querySelectorAll('.work-preview a').forEach(link => {
 });
 revealHashTarget();
 
+const backToTop = document.querySelector('.footer__legal a[href="#main"]');
+const mainContent = document.getElementById('main');
+backToTop.addEventListener('click', event => {
+  if (reducedMotion.matches || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  event.preventDefault();
+  if (window.location.hash !== backToTop.hash) history.pushState(null, '', backToTop.hash);
+  mainContent.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
 const topNav = document.querySelector('.nav');
 const heroHeading = document.getElementById('hero-h');
 const sectionLinks = [...topNav.querySelectorAll('.nav__links a[href^="#"]')];
