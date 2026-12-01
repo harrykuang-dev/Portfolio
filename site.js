@@ -119,22 +119,31 @@ document.querySelectorAll('.work-preview a').forEach(link => {
 });
 revealHashTarget();
 
-const sectionLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
+const topNav = document.querySelector('.nav');
+const heroHeading = document.getElementById('hero-h');
+const sectionLinks = [...topNav.querySelectorAll('.nav__links a[href^="#"]')];
 const linkedSections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
 let navUpdate = 0;
-function updateSectionLink() {
+function updateNavigation() {
   navUpdate = 0;
-  const threshold = document.querySelector('.nav').getBoundingClientRect().bottom + 32;
+  const navBottom = topNav.getBoundingClientRect().bottom;
+  const pastName = heroHeading.getBoundingClientRect().bottom <= navBottom;
+  const threshold = navBottom + 32;
   const current = linkedSections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+  topNav.toggleAttribute('data-compact-brand', pastName);
   sectionLinks.forEach((link, index) => {
     if (index === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }
-window.addEventListener('scroll', () => {
-  if (!navUpdate) navUpdate = requestAnimationFrame(updateSectionLink);
-}, { passive: true });
-updateSectionLink();
+function scheduleNavigationUpdate() {
+  if (!navUpdate) navUpdate = requestAnimationFrame(updateNavigation);
+}
+window.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+window.addEventListener('resize', scheduleNavigationUpdate);
+window.addEventListener('pageshow', scheduleNavigationUpdate);
+document.fonts?.ready.then(scheduleNavigationUpdate);
+updateNavigation();
 
 function syncPreview(details) {
   const slot = details.querySelector('.embed-slot');
