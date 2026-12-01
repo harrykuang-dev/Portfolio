@@ -89,7 +89,7 @@ body::before {
 .nav__logo.portfolio-mark {
   min-height: 44px;
   gap: 0;
-  font: 800 22px/1 var(--font-display);
+  font: 800 22px/1.4 var(--font-display);
   letter-spacing: -.04em;
   white-space: nowrap;
   transition: font-size 320ms cubic-bezier(.22, 1, .36, 1), letter-spacing 320ms ease;
