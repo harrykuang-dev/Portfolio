@@ -165,7 +165,11 @@ footer.closing > .wrap { row-gap: var(--s-6); }
 }
 @media (min-width: 640px) and (max-width: 1023px) and (min-height: 1100px) {
   #work .project-visual { height: 510px; }
-  #creator .app-visual { min-height: 565px; }
+  #creator .project-grid { grid-template-columns: 1fr; align-content: start; gap: var(--s-5); }
+  #creator .project-copy { display: contents; }
+  #creator .app-visual { grid-column: 1; order: 1; }
+  #creator .screenshot-link { width: min(100%, 210px); justify-self: center; }
+  #creator .project-disclosures { order: 2; margin-top: 0; }
 }
 @media (max-width: 639px) {
   :root { --padt: 72px; --padb: 44px; }
