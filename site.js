@@ -92,6 +92,50 @@ document.querySelectorAll('[data-language-link]').forEach(link => {
     link.href = target.href;
   });
 });
+
+// Keep links to evidence and to the published Holodori-Auto anchor useful
+// even when the target starts inside a collapsed project.
+function revealHashTarget() {
+  const fragment = window.location.hash.slice(1);
+  if (!fragment) return;
+  let id;
+  try { id = decodeURIComponent(fragment); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  let changed = false;
+  for (let panel = target.closest('details'); panel; panel = panel.parentElement.closest('details')) {
+    if (!panel.open) {
+      panel.open = true;
+      changed = true;
+    }
+  }
+  if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+}
+window.addEventListener('hashchange', revealHashTarget);
+document.querySelectorAll('.work-preview a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (link.hash === window.location.hash) revealHashTarget();
+  });
+});
+revealHashTarget();
+
+const sectionLinks = [...document.querySelectorAll('.nav__links a[href^="#"]')];
+const linkedSections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+let navUpdate = 0;
+function updateSectionLink() {
+  navUpdate = 0;
+  const threshold = document.querySelector('.nav').getBoundingClientRect().bottom + 32;
+  const current = linkedSections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+  sectionLinks.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', () => {
+  if (!navUpdate) navUpdate = requestAnimationFrame(updateSectionLink);
+}, { passive: true });
+updateSectionLink();
+
 function syncPreview(details) {
   const slot = details.querySelector('.embed-slot');
   let parent = details.parentElement;
