@@ -167,7 +167,7 @@ main > section:is(.archive-section, .profile-section):not(.hero) {
 main > section.archive-section#work { padding-top: clamp(32px, 4vw, 48px); }
 main > section.archive-section + section.archive-section:not(.hero),
 main > section.profile-section:not(.hero) { padding-top: 0; }
-main > section.profile-section#about { padding-bottom: clamp(30px, 3vw, 44px); }
+main > section.profile-section#about { padding-bottom: clamp(24px, 2vw, 30px); }
 main > .archive-section > .wrap,
 main > .profile-section > .wrap { height: auto; }
 .project-heading {
@@ -315,7 +315,7 @@ iframe { display: block; width: 100%; border: 0; background: var(--surface); }
 footer.closing#contact {
   min-height: 0;
   height: auto;
-  padding-block: clamp(36px, 4.8vw, 62px) 28px;
+  padding-block: clamp(32px, 3.2vw, 46px) 28px;
   color: var(--p-inv-ink);
   background: linear-gradient(155deg, #5f3022, #2e1914 62%, #231611);
 }
@@ -345,6 +345,7 @@ footer.closing#contact > .wrap { height: auto; grid-template-rows: auto auto; ro
   .hero--centred .work-preview { padding: 6px; }
 }
 @media (max-width: 639px) {
+  :root { --hpadb: 22px; }
   .nav__bar { height: calc(var(--nav) - 4px); margin-top: 4px; gap: 4px; }
   .nav__bar::before { inset-inline: -7px; }
   .portfolio-mark { font-size: 20px; }
@@ -357,6 +358,7 @@ footer.closing#contact > .wrap { height: auto; grid-template-rows: auto auto; ro
     border-radius: 17px;
   }
   .work-preview a { border-radius: 11px; }
+  main > section.archive-section#work { padding-top: 19px; }
   .project-heading { grid-template-columns: 1fr; gap: 8px; }
   .project-heading > :first-child, .project-heading > .project-meta { grid-column: 1; }
   .project-meta { text-align: left; }
