@@ -1,6 +1,32 @@
 // Keep native details semantics and keyboard activation; defer closing until
 // the content has folded away. A second click reverses from the current frame.
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Modules run on GitHub Pages. Keep the mobile menu usable when the
+// portfolio is opened directly from a local HTML file.
+if (window.location.protocol === 'file:') {
+  const navigation = document.querySelector('.nav');
+  const menu = navigation.querySelector('.nav__toggle');
+  const setMenuOpen = open => {
+    navigation.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-locked', open);
+    menu.setAttribute('aria-expanded', String(open));
+  };
+  menu.addEventListener('click', () => setMenuOpen(menu.getAttribute('aria-expanded') === 'false'));
+  navigation.addEventListener('click', event => {
+    if (event.target.closest('a[href]')) setMenuOpen(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menu.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', event => {
+    if (event.matches) setMenuOpen(false);
+  });
+}
+
 document.querySelectorAll('details').forEach(details => {
   const summary = details.querySelector(':scope > summary');
   if (!summary) return;

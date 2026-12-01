@@ -26,12 +26,14 @@ for page in PAGES:
         stem = re.sub(r'-\d+$', '', Path(src).stem) if '/previews/' in src else Path(src).stem
         widths = variants[stem]
         base = f'{prefix}assets/previews/{stem}'
+        existing_sizes = re.search(r'sizes="([^"]+)"', tag)
         tag = re.sub(r'\s(?:srcset|sizes)="[^"]*"', '', tag)
         tag = re.sub(r'src="[^"]+"', f'src="{base}-{widths[min(1, len(widths)-1)]}.webp"', tag)
         srcset = ', '.join(f'{base}-{w}.webp {w}w' for w in widths)
         # Auto sizes uses the actual laid-out width for lazy images. Fallback
         # remains conservative on browsers without auto-size support.
-        return tag.replace('<img ', f'<img srcset="{srcset}" sizes="auto, (max-width: 700px) 88vw, (max-width: 1320px) 90vw, 1188px" ')
+        sizes = existing_sizes.group(1) if existing_sizes else 'auto, (max-width: 639px) 90vw, 45vw'
+        return tag.replace('<img ', f'<img srcset="{srcset}" sizes="{sizes}" ')
     page.write_text(re.sub(r'<img\b[^>]*>', replace, page.read_text(encoding='utf-8')), encoding='utf-8')
 
 original_bytes = sum((ROOT / s).stat().st_size for s in sources)
