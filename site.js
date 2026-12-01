@@ -112,26 +112,11 @@ function revealHashTarget() {
   if (changed) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
 }
 window.addEventListener('hashchange', revealHashTarget);
-const workPreview = document.querySelector('.work-preview');
-workPreview.querySelectorAll('a').forEach(link => {
+document.querySelectorAll('.work-preview a').forEach(link => {
   link.addEventListener('click', () => {
     if (link.hash === window.location.hash) revealHashTarget();
   });
 });
-const previewPointer = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-let previewPaint = 0;
-let previewPointerPosition;
-workPreview.addEventListener('pointermove', event => {
-  if (!previewPointer.matches || event.pointerType === 'touch') return;
-  previewPointerPosition = event;
-  if (previewPaint) return;
-  previewPaint = requestAnimationFrame(() => {
-    const { left, top } = workPreview.getBoundingClientRect();
-    workPreview.style.setProperty('--preview-x', `${previewPointerPosition.clientX - left}px`);
-    workPreview.style.setProperty('--preview-y', `${previewPointerPosition.clientY - top}px`);
-    previewPaint = 0;
-  });
-}, { passive: true });
 revealHashTarget();
 
 const topNav = document.querySelector('.nav');
@@ -145,7 +130,7 @@ function updateNavigation() {
   const pastName = heroHeading.getBoundingClientRect().bottom <= navBottom;
   const threshold = navBottom + 32;
   const current = linkedSections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
-  topNav.toggleAttribute('data-compact-brand', pastName);
+  topNav.toggleAttribute('data-expanded-brand', pastName);
   sectionLinks.forEach((link, index) => {
     if (index === current) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
