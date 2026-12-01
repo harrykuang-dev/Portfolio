@@ -98,15 +98,15 @@ body::before {
   white-space: nowrap;
   transition: max-inline-size 320ms cubic-bezier(.22, 1, .36, 1), margin-inline-end 320ms cubic-bezier(.22, 1, .36, 1), opacity 200ms ease;
 }
-.portfolio-mark__tail { max-inline-size: 3.5em; }
-.portfolio-mark__tail:first-child { margin-inline-end: .12em; }
+.portfolio-mark__tail { max-inline-size: 4.75rem; }
+.portfolio-mark__tail:first-child { margin-inline-end: .16rem; }
 .portfolio-mark__dot { max-inline-size: 0; opacity: 0; color: #ffad55; }
 .nav[data-compact-brand] .portfolio-mark {
   font-size: 26px;
   letter-spacing: -.08em;
 }
 .nav[data-compact-brand] .portfolio-mark__tail { max-inline-size: 0; margin-inline-end: 0; opacity: 0; }
-.nav[data-compact-brand] .portfolio-mark__dot { max-inline-size: .45em; opacity: 1; }
+.nav[data-compact-brand] .portfolio-mark__dot { max-inline-size: .7rem; opacity: 1; }
 .nav__link {
   white-space: nowrap;
   font-weight: 570;
