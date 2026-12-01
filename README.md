@@ -14,7 +14,7 @@
 
 ## 圖片與動效
 
-頁面使用 `assets/previews/` 的 WebP 響應式預覽（480 / 960 / 1440px，上限為原圖寬度），保留 lazy loading、圖片比例和原圖連結。28 張原圖約 64.07 MB；每張選用最大預覽合共約 3.38 MB，減少 94.7%。實際傳輸量取決於螢幕尺寸及瀏覽器選圖。
+頁面使用 `assets/previews/` 的 WebP 響應式預覽（480 / 960 / 1440px，上限為原圖寬度），保留圖片比例和原圖連結。首頁主圖優先載入，其餘圖片延遲載入。Holodori-Auto 案例的三張截圖取自 v1.3.1 的實際 Windows 介面。
 
 更新原圖後，安裝 Pillow 並執行 `python scripts/optimize_images.py`，同步更新三語頁面。原始 JPG / PNG 不會被覆寫。
 
