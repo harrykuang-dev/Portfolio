@@ -130,6 +130,7 @@ body::before {
 }
 .languages .nav__link::before { content: none; }
 .languages .nav__link:is(:hover, :focus-visible) { background-color: rgb(255 236 213 / .15); }
+.languages .nav__link:focus-visible { outline: 2px solid #ffe5c3; outline-offset: -3px; }
 .languages .nav__link[aria-current="page"] { color: var(--accent); font-weight: 700; }
 .nav .languages .nav__link[aria-current="page"]::after { inset-inline: 12px; bottom: 5px; width: auto; height: 1px; }
 .external-icon { display: inline-block; width: 1em; height: 1em; flex: none; vertical-align: -.11em; }
