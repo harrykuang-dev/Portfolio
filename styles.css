@@ -334,6 +334,72 @@ iframe { display: block; width: 100%; border: 0; background: var(--surface); }
 .screenshot-link { display: block; width: min(100%, 255px); border-radius: 10px; overflow: hidden; background: #f2f2f2; }
 .screenshot-link img { display: block; width: 100%; height: auto; }
 
+[data-enlarge] { cursor: zoom-in; }
+[data-enlarge].is-viewing img { visibility: hidden; }
+html:has(.image-viewer[open]) { overflow: hidden; }
+body:has(.image-viewer[open]) { padding-inline-end: var(--viewer-scrollbar-width, 0px); }
+.image-viewer[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding-inline: clamp(16px, 4vw, 48px);
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.image-viewer::backdrop { background: transparent; }
+.image-viewer__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(35 18 9 / .84);
+  pointer-events: none;
+}
+.image-viewer__frame {
+  --image-height: calc(100vh - 136px);
+  --image-height: calc(100dvh - 136px);
+  position: relative;
+  width: min(100%, calc(min(1200px, var(--image-width), var(--image-height) * var(--image-ratio)) + 12px));
+  padding: 5px;
+  border: 1px solid #edbb8d;
+  border-radius: 14px;
+  background: #fff4e8;
+  box-shadow: 0 18px 54px rgb(25 12 5 / .42);
+  transform-origin: top left;
+}
+.image-viewer__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--image-ratio);
+  border-radius: 8px;
+  object-fit: contain;
+}
+.image-viewer__close {
+  position: absolute;
+  inset-block-start: max(14px, env(safe-area-inset-top));
+  inset-inline-end: max(18px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 224 191 / .55);
+  border-radius: 12px;
+  background: rgb(83 46 23 / .86);
+  color: #fff7eb;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.image-viewer__close:is(:hover, :focus-visible) { background: #7c4726; }
+.image-viewer__close:active { background: #613318; }
+.image-viewer__close:focus-visible { outline: 2px solid #ffd29d; outline-offset: 3px; }
+
 .about-content {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

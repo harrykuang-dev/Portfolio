@@ -145,6 +145,103 @@ window.addEventListener('pageshow', scheduleNavigationUpdate);
 document.fonts?.ready.then(scheduleNavigationUpdate);
 updateNavigation();
 
+const imageViewer = document.getElementById('image-viewer');
+const viewerFrame = imageViewer.querySelector('.image-viewer__frame');
+const viewerImage = viewerFrame.querySelector('img');
+const viewerScrim = imageViewer.querySelector('.image-viewer__scrim');
+const viewerClose = imageViewer.querySelector('.image-viewer__close');
+const viewerPage = document.documentElement;
+let viewing;
+let pressOutsideImage;
+
+// Map the full image back to the pixels the thumbnail actually displays.
+function thumbnailTransform(thumbnail) {
+  const source = thumbnail.getBoundingClientRect();
+  const image = viewerImage.getBoundingClientRect();
+  const frame = viewerFrame.getBoundingClientRect();
+  if (!source.width || !source.height) return 'none';
+  const width = Math.min(source.width, source.height * image.width / image.height);
+  const height = width * image.height / image.width;
+  const scale = width / image.width;
+  const x = source.left + (source.width - width) / 2 - frame.left - (image.left - frame.left) * scale;
+  const y = source.top + (source.height - height) / 2 - frame.top - (image.top - frame.top) * scale;
+  return `translate(${x}px, ${y}px) scale(${scale})`;
+}
+
+function animateViewer(from, to, fromOpacity, toOpacity, duration) {
+  const timing = { duration, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' };
+  return [
+    viewerFrame.animate([{ transform: from }, { transform: to }], timing),
+    ...[viewerScrim, viewerClose].map(element => element.animate([{ opacity: fromOpacity }, { opacity: toOpacity }], timing))
+  ];
+}
+
+function closeImageViewer() {
+  const session = viewing;
+  if (!session || session.closing) return;
+  session.closing = true;
+  const finish = () => {
+    session.trigger.classList.remove('is-viewing');
+    imageViewer.close();
+    viewerPage.style.removeProperty('--viewer-scrollbar-width');
+    session.animations.forEach(animation => animation.cancel());
+    viewerImage.removeAttribute('src');
+    viewing = undefined;
+    session.trigger.focus({ preventScroll: true });
+  };
+  if (reducedMotion.matches) { finish(); return; }
+  const from = getComputedStyle(viewerFrame).transform;
+  const opacity = Number(getComputedStyle(viewerScrim).opacity);
+  session.animations.forEach(animation => animation.cancel());
+  session.animations = animateViewer(from, thumbnailTransform(session.thumbnail), opacity, 0, 260);
+  session.animations[0].onfinish = finish;
+}
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('a[data-enlarge]');
+  if (!trigger || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  if (typeof imageViewer.showModal !== 'function') return;
+  event.preventDefault();
+  if (viewing) return;
+
+  const thumbnail = trigger.querySelector('img');
+  const session = { trigger, thumbnail, animations: [], closing: false };
+  viewing = session;
+  pressOutsideImage = false;
+  viewerImage.alt = thumbnail.alt;
+  viewerImage.src = thumbnail.currentSrc || thumbnail.src;
+  // The declared dimensions describe the original, including when the preview is letterboxed.
+  const width = Number(thumbnail.getAttribute('width'));
+  const height = Number(thumbnail.getAttribute('height'));
+  viewerFrame.style.setProperty('--image-ratio', width / height);
+  viewerFrame.style.setProperty('--image-width', `${width}px`);
+  viewerPage.style.setProperty('--viewer-scrollbar-width', `${window.innerWidth - viewerPage.clientWidth}px`);
+  imageViewer.showModal();
+  trigger.classList.add('is-viewing');
+  if (!reducedMotion.matches) session.animations = animateViewer(thumbnailTransform(thumbnail), 'none', 0, 1, 340);
+
+  // Keep the cached preview visible while the original decodes on demand.
+  const original = new Image();
+  original.src = trigger.href;
+  Promise.all([original.decode(), session.animations[0]?.finished]).then(() => {
+    if (viewing === session && !session.closing) viewerImage.src = original.src;
+  }).catch(() => {});
+});
+
+viewerClose.addEventListener('click', closeImageViewer);
+imageViewer.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeImageViewer();
+});
+imageViewer.addEventListener('pointerdown', event => { pressOutsideImage = event.target === imageViewer; });
+imageViewer.addEventListener('click', event => {
+  if (pressOutsideImage && event.target === imageViewer) closeImageViewer();
+  pressOutsideImage = false;
+});
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) viewing?.animations.forEach(animation => animation.finish());
+});
+
 function syncPreview(details) {
   const slot = details.querySelector('.embed-slot');
   let parent = details.parentElement;
