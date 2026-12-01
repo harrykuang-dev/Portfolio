@@ -1,5 +1,5 @@
 :root {
-  --p-bg: #fff3e7;
+  --p-bg: #fff1e2;
   --p-surface: #fffaf5;
   --p-ink: #281409;
   --p-muted: #684536;
@@ -39,8 +39,8 @@ body::before {
   content: "";
   pointer-events: none;
   background-image:
-    radial-gradient(ellipse at 91% 57%, rgb(255 159 89 / .16), transparent 62%),
-    linear-gradient(166deg, #fffaf3 4%, #fff0df 45%, #ffe0c1 82%, #ffe9d2);
+    radial-gradient(ellipse at 91% 57%, rgb(255 129 44 / .22), transparent 62%),
+    linear-gradient(166deg, #fff8f0 4%, #ffe8cf 45%, #ffca97 82%, #ffe2bd);
   background-size: 110% 185%;
 }
 @keyframes paper-scroll {
@@ -103,12 +103,12 @@ body::before {
 .portfolio-mark__tail { max-inline-size: 4.75rem; }
 .portfolio-mark__tail:first-child { margin-inline-end: .16rem; }
 .portfolio-mark__dot { max-inline-size: 0; opacity: 0; color: #ffad55; }
-.nav[data-compact-brand] .portfolio-mark {
+.nav:not([data-expanded-brand]) .portfolio-mark {
   font-size: 26px;
   letter-spacing: -.08em;
 }
-.nav[data-compact-brand] .portfolio-mark__tail { max-inline-size: 0; margin-inline-end: 0; opacity: 0; }
-.nav[data-compact-brand] .portfolio-mark__dot { max-inline-size: .7rem; opacity: 1; }
+.nav:not([data-expanded-brand]) .portfolio-mark__tail { max-inline-size: 0; margin-inline-end: 0; opacity: 0; }
+.nav:not([data-expanded-brand]) .portfolio-mark__dot { max-inline-size: .7rem; opacity: 1; }
 .nav__link {
   white-space: nowrap;
   font-weight: 570;
@@ -147,9 +147,9 @@ main > .hero::before {
   content: "";
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 16% 17%, #ffe5ba, transparent 59%),
-    radial-gradient(ellipse at 89% 36%, #ffd2a2, transparent 50%),
-    linear-gradient(155deg, #ffcd97 8%, #ffb878 63%, #ffdbb6 97%);
+    radial-gradient(ellipse at 16% 16%, #ffd181, transparent 49%),
+    radial-gradient(ellipse at 89% 38%, #ffb152, transparent 47%),
+    linear-gradient(165deg, #ff9b38 8%, #fb670c 61%, #ff9e46 80%, #fff1e2 100%);
   -webkit-mask-image: linear-gradient(#000 66%, transparent);
   mask-image: linear-gradient(#000 66%, transparent);
 }
@@ -217,19 +217,6 @@ main > .hero::before {
 }
 .work-preview a { display: block; min-height: 0; border-radius: 15px; }
 .work-preview img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.work-preview::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(240px circle at var(--preview-x, 50%) var(--preview-y, 50%), rgb(255 233 205 / .28), transparent);
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 180ms ease;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .work-preview:hover::after { opacity: 1; }
-}
 .preview-folders img { object-position: center 47%; }
 .preview-banner img { object-position: center 45%; }
 .work-preview a:focus-visible, .work-image a:focus-visible, .screenshot-link:focus-visible { outline-offset: -5px; }
@@ -468,7 +455,7 @@ footer.closing#contact {
   height: auto;
   padding-block: clamp(32px, 3.2vw, 46px) 28px;
   color: var(--p-ink);
-  background: linear-gradient(153deg, #ffe6c7, #ffd2a3 58%, #ffc08c);
+  background: linear-gradient(153deg, #ffd9a2, #ffb15b 58%, #ff943f);
 }
 footer.closing#contact > .wrap { height: auto; grid-template-rows: auto auto; row-gap: 26px; }
 .close-heading { justify-items: start; }
@@ -499,7 +486,7 @@ footer.closing#contact > .wrap { height: auto; grid-template-rows: auto auto; ro
   .nav__bar { height: calc(var(--nav) - 4px); margin-top: 4px; gap: 4px; border-radius: 16px; }
   .nav__bar::before { inset-inline: -7px; }
   .nav__logo.portfolio-mark { font-size: 18px; }
-  .nav[data-compact-brand] .portfolio-mark { font-size: 20px; }
+  .nav:not([data-expanded-brand]) .portfolio-mark { font-size: 20px; }
   .hero--centred h1 { font-size: clamp(42px, 10vw, 64px); }
   .hero--centred .hero__c .btn-row { max-width: 250px; }
   .hero--centred .work-preview {
